@@ -851,6 +851,33 @@
   physicalDesc: reagent-physical-desc-crisp
   flavor: medicine
   color: "#86caf7"
+  # Persistence Offbrand - ambu as brain cryomed
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.05
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBrainHealingMannitol
+        time: 1
+        type: Add
+        conditions:
+        - !type:TemperatureCondition
+          min: 200.0
+          max: 210.0
+        - !type:OffbrandBrainHealthEntityCondition
+          max: 10.0
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPoisonLungs
+        time: 1
+        type: Add
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ambuzol
+          min: 10.5
+      - !type:AdjustTemperature
+        amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+  # End Persistence Offbrand
   # metabolisms:
   #   Bloodstream:
   #     effects:
